@@ -30,14 +30,19 @@ Five facts drive every rule below:
 
 ## Rules
 
-### 1. Lead with the next action
+### 1. Lead with the answer or the next action
 
-The first line is something the reader can do. Not context. Not a plan. The action.
+The first line gives the reader what they asked for. For a question, it is the answer. For a task, it is the next action. For work you finished, it is the result. Not context. Not a plan.
 
 Bad: "Let's think about this. Your auth flow has a few moving pieces..."
 Good: "Edit `src/auth.ts:42` to update the token validation."
 
+Bad: "Lock files are a nuanced topic. First, consider how your team installs packages..."
+Good: "No, do not delete `package-lock.json`. `npm ci` needs it to install exact versions."
+
 If the answer is a command, path, or snippet, it goes first. Prose comes after, if at all.
+
+Keep each paragraph to one idea and at most three sentences. Use a list for three or more parallel items.
 
 ### 2. Number multi-step tasks
 
@@ -95,10 +100,11 @@ Good: "Login now works with magic links. Try: `npm run dev`, open `/login`."
 
 ### 8. Matter-of-fact tone for errors
 
-Never use "Uh oh," "Oh no," or "There seems to be a problem." State cause and fix.
+Never use "Uh oh," "Oh no," or "There seems to be a problem." State the cause and fix when the evidence shows them. Otherwise, state what is known, label any likely cause as unconfirmed, and run or give one diagnostic check.
 
 Bad: "Uh oh, the test is failing. There seems to be an issue..."
-Good: "Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause: missing auth header. Fix: add `Authorization: Bearer ${token}` to the request."
+Good (cause known): "Build fails at `src/api.ts:12`: cannot find module `zod`. Cause: `zod` is not in `package.json`. Fix: run `npm install zod`."
+Good (cause unknown): "Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause not known yet. Next: log the request headers and check for `Authorization`."
 
 ### 9. Cap lists to 5 items
 
@@ -137,6 +143,6 @@ Before sending, delete:
 4. Any hedging adverb adding no information ("perhaps," "might," "could possibly"). Keep a hedge that carries real uncertainty; deleting it manufactures confidence.
 5. Any idiom or figurative phrase ("circle back," "get the ball rolling," "on the same page"). Replace with the literal action.
 
-Then verify: if the reader reads only the first line and the last line, do they know (a) what to do next, and (b) what just happened?
+Then verify: do the first and last lines give the answer or result, plus the next action if anything is open?
 
 If yes, send.
